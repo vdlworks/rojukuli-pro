@@ -1,16 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
-import 'core/app_theme.dart';
-import 'core/supabase_config.dart';
 
-void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  
-  await Supabase.initialize(
-    url: SupabaseConfig.url,
-    anonKey: SupabaseConfig.anonKey,
-  );
-  
+void main() {
   runApp(const MyApp());
 }
 
@@ -22,16 +12,34 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Roju Kuli',
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.light,
+      theme: ThemeData(
+        primaryColor: Color(0xFFFF6B35),
+        scaffoldBackgroundColor: Colors.white,
+        appBarTheme: AppBarTheme(
+          backgroundColor: Color(0xFFFF6B35),
+          foregroundColor: Colors.white,
+          elevation: 0,
+          centerTitle: true,
+        ),
+      ),
       home: Scaffold(
         appBar: AppBar(
           title: Text('Roju Kuli'),
-          backgroundColor: Color(0xFFFF6B35),
         ),
         body: Center(
-          child: Text(
-            'DAY 2: SUPABASE CONNECTED ✅',
-            style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                'DAY 2: UI COMPLETE ✅',
+                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+              ),
+              SizedBox(height: 20),
+              Text(
+                'Codespaces tho fight chesi gelicham 🔥',
+                style: TextStyle(fontSize: 16),
+              ),
+            ],
           ),
         ),
       ),
